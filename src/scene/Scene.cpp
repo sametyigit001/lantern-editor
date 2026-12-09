@@ -134,7 +134,10 @@ storeIndexes Scene::pick(float mouseX, float mouseY) {
 
 	ray worldRay = ray::rayGen(mouseX, mouseY, static_cast<float>(m_width), static_cast<float>(m_height), camConf);
 	int meshIndex;
-	
+	float closestDist = std::numeric_limits<float>::max();
+	int bestEntity = -1;
+	int bestMesh = -1;
+
 	for (size_t i = 0;i < m_entity.size();i++) {
 		if (!m_entity[i]) continue;
 		Model* model = m_entity[i]->model.get();
@@ -147,22 +150,31 @@ storeIndexes Scene::pick(float mouseX, float mouseY) {
 		float outdist = 0.0f;
 		meshIndex = model->pickSubMeshes(local, outdist);
 
-		auto& nodes = model->getNodes();
-
 		if (meshIndex == -1) {
 			continue;
 		}
 
-		for (int nodeIndex = 0;nodeIndex < nodes.size();nodeIndex++) {
-			for (int ownedMeshIndex : nodes[nodeIndex].meshIndices) {
-				if (ownedMeshIndex == meshIndex) {
+		outdist = outdist / local.rayScale;
 
-					storeIndexes id;
-					id.entityIndex = static_cast<int>(i);
-					id.nodeIndex = static_cast<int>(nodeIndex);
-					id.selected = true;
-					return id;
-				}
+		if (outdist < closestDist) {
+			closestDist = outdist;
+			bestEntity = static_cast<int>(i);
+			bestMesh = meshIndex;
+		}
+	}
+
+	if (bestEntity == -1) return storeIndexes{false};
+
+	auto& nodes = m_entity[bestEntity]->model->getNodes();
+	for (int nodeIndex = 0;nodeIndex < nodes.size();nodeIndex++) {
+		for (int ownedMeshIndex : nodes[nodeIndex].meshIndices) {
+			if (ownedMeshIndex == bestMesh) {
+
+				storeIndexes id;
+				id.entityIndex = bestEntity;
+				id.nodeIndex = static_cast<int>(nodeIndex);
+				id.selected = true;
+				return id;
 			}
 		}
 	}
@@ -175,6 +187,7 @@ ray Scene::toModelLocalRay(ray worldRay,const glm::mat4& modelMat) {
 	glm::mat4 invModel = glm::inverse(modelMat);
 	ray local;
 	local.origin = glm::vec3(invModel * glm::vec4(worldRay.origin, 1.0f));
+	local.rayScale = glm::length(glm::vec3(invModel * glm::vec4(worldRay.direction, 0.0f)));
 	local.direction = glm::normalize(glm::vec3(invModel * glm::vec4(worldRay.direction, 0.0f)));
 
 	return local;

@@ -15,7 +15,7 @@ struct camDefaults{
 struct ray {
 	glm::vec3 origin{ 0.0f };
 	glm::vec3 direction{ 0.0f };
-
+	float rayScale = 1.0f;
 	ray() = default;
 
 	ray(const glm::vec3& orig,const glm::vec3& dir) : origin(orig), direction(glm::normalize(dir)){}
