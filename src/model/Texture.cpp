@@ -2,6 +2,9 @@
 #include "Texture.h"
 #include <algorithm>
 
+static std::shared_ptr<Texture> blackFallback = nullptr;
+static std::shared_ptr<Texture> whiteFallback = nullptr;
+
 Texture::Texture(const char* path, texType type, const textureConfig& config)
     : m_type(type), m_slot(0), m_width(0), m_height(0), m_channels(0)
 {
@@ -134,7 +137,6 @@ void Texture::unbind()const {
 }
 
 std::shared_ptr<Texture> Texture::getFallbackWhite() {
-    static std::shared_ptr<Texture> whiteFallback = nullptr;
 
     if (!whiteFallback) {
         unsigned char whitePixel[4] = { 255, 255, 255, 255 };
@@ -145,11 +147,14 @@ std::shared_ptr<Texture> Texture::getFallbackWhite() {
 
 
 std::shared_ptr<Texture> Texture::getFallbackBlack() {
-    static std::shared_ptr<Texture> blackFallback = nullptr;
 
     if (!blackFallback) {
         unsigned char blackPixel[4] = { 0, 0, 0, 255 };
         blackFallback = std::make_shared<Texture>(blackPixel, 1, 1, 4);
     }
     return blackFallback;
+}
+void Texture::releaseFallbacks() {
+    blackFallback.reset();
+    whiteFallback.reset();
 }

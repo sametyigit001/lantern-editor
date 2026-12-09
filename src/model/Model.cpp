@@ -430,6 +430,7 @@ std::shared_ptr<Texture> Model::loadMaterialTexture(aiMaterial* mat, aiTextureTy
             int width = 0;
             int height = 0;
             int channels = 0;
+            stbi_set_flip_vertically_on_load(true);
             unsigned char* pixels = stbi_load_from_memory(
                 reinterpret_cast<const unsigned char*>(embedded->pcData),
                 static_cast<int>(embedded->mWidth), // compressed byte count

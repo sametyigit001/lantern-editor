@@ -17,6 +17,7 @@
 #include "bridge.h"
 #include "scene/Scene.h"
 #include "winHost.h"
+#include "model/Texture.h"
 
 
 static std::mutex g_pathMutex;
@@ -240,7 +241,9 @@ extern "C" {
             std::lock_guard<std::mutex> lock(g_sceneMutex);
             if (hdc && gl) {
                 wglMakeCurrent(hdc, gl);
+                
                 scene.reset();
+                Texture::releaseFallbacks();
                 wglMakeCurrent(nullptr, nullptr);
             }
         }

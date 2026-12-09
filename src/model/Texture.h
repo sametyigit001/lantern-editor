@@ -15,6 +15,8 @@
 #include <memory>
 #include <string>
 
+
+
 namespace TextureSlot {
     constexpr unsigned int Diffuse = 0;
     constexpr unsigned int Specular = 1;
@@ -58,6 +60,8 @@ public:
 
     static std::shared_ptr<Texture> getFallbackWhite();
     static std::shared_ptr<Texture> getFallbackBlack();
+
+    static void releaseFallbacks();
     void bind(unsigned int slot = 0);
     void unbind() const;
 };
