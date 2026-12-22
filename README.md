@@ -6,9 +6,9 @@ My first C++ and graphics programming project, built to learn how engines work. 
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C) ![OpenGL 3.3](https://img.shields.io/badge/OpenGL-3.3-5586A4) ![.NET 8 WPF](https://img.shields.io/badge/.NET_8-WPF-512BD4) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-![Lantern editor with an imported watch, scene hierarchy, viewport, and inspector](media/editor-hierarchy-inspector.png)
+![Lantern editor with a chess set in the viewport, the scene hierarchy, and a light selected in the inspector](media/editor-hierarchy-inspector.png)
 
-[Watch the editor workflow](media/editor-camera-workflow.mp4) (32 s) · [Watch the Stanford Lucy renderer demo](media/lucy-renderer-demo.mp4) (7 s, earlier standalone renderer) · [Asset credits](#showcase-assets)
+[Watch the editor workflow](media/editor-camera-workflow.mp4) (32 s, earlier interface) · [Watch the Stanford Lucy renderer demo](media/lucy-renderer-demo.mp4) (7 s, earlier standalone renderer) · [Asset credits](#showcase-assets)
 
 ## Highlights
 
@@ -31,14 +31,14 @@ cmake --build --preset x64-release --target editor
 Manual Visual Studio setup, Debug builds, and common errors are covered in [docs/BUILDING.md](docs/BUILDING.md). The solution and DLL still use the earlier name, `refactored_engine_code`.
 ## Using the editor
 
-1. Choose **Import Asset...** and open a local model. Keep external material and texture files with the asset.
+1. Click **Import...** and open a local model. Keep external material and texture files with the asset.
 2. Expand its hierarchy and select a model or node. The inspector shows its transform.
 3. Edit the position, rotation, or scale fields, or toggle **Wireframe Mode** for the selected model.
-4. Use the **Model / Node** target controls to choose what a viewport click selects. Clicking a hierarchy node selects that node directly.
-5. Use **+ Empty Entity** to create an entity without a model. Imported models appear beneath their own entity rows.
-6. Select an entity to attach a model, camera, or light. Select a camera or light row to edit its settings; the **Viewport** tab switches between the selected camera and the editor camera.
+4. Use the **Pick** controls (**Entity**, **Model**, or **Node**) to choose what a viewport click selects. Clicking a hierarchy node selects that node directly.
+5. Click **New entity** to create an entity without a model. Imported models appear beneath their own entity rows.
+6. Select an entity and use **+ Model**, **+ Camera**, or **+ Light** to attach one. Select a camera or light row to edit its settings; the **Viewport** tab switches between the selected camera and the editor camera.
 7. Drag one entity row onto another to change its parent, or onto empty hierarchy space to move it to the root.
-8. Select an entity row and click **Delete Entity** to remove it. Select a model row and click **Remove Model** to keep the entity but remove its model. Node rows do not offer an inspector delete action; the hierarchy context menu can delete the owning entity.
+8. Select an entity row and click **Delete Entity** to remove it. Select a model, camera, or light row and use its own delete button to remove only that part and keep the entity. Node rows do not offer an inspector delete action; the hierarchy context menu can delete the owning entity.
 
 With the viewport focused:
 
@@ -98,8 +98,8 @@ The WPF application is the entry point. The former standalone `main.cpp` and GLF
 
 ## Showcase assets
 
-- **Editor screenshot:** [Chronograph Watch from the Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/ChronographWatch/README.md), credited there to Eric Chadwick for the model and textures. It builds on [Chronograph Watch Mudmaster by graphiccompressor](https://skfb.ly/oAsPA) and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The sample includes Khronos, 3D Commerce, and DGG logos. Its material extensions are not fully supported by this renderer.
-- **Editor workflow video:** [Antique Camera from the Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/AntiqueCamera/README.md), credited to Maximillan Kamps / UX3D and released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The model includes a UX3D logo on the tripod. The video shows the current editor's material rendering, which does not yet implement glTF metallic-roughness shading.
+- **Editor screenshot:** [A Beautiful Game from the Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/ABeautifulGame/README.md), a chess set by Moeen Sayed and Mujtaba Sayed, released through the MaterialX project and converted to glTF by Ed Mackey. It is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This renderer does not support its transmission and volume extensions, so the glass pawn tops look opaque white.
+- **Editor workflow video:** [Antique Camera from the Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/AntiqueCamera/README.md), credited to Maximillan Kamps / UX3D and released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The model includes a UX3D logo on the tripod. The video was recorded with an earlier version of the interface. The renderer does not yet implement glTF metallic-roughness shading.
 - **Earlier renderer captures:** Stanford Lucy from the [Stanford 3D Scanning Repository](https://graphics.stanford.edu/data/3Dscanrep/). Credit for the scan and reconstruction belongs to the Stanford Computer Graphics Laboratory.
 
 The showcase models and textures are not included in this repository. Supply your own local assets to try the editor.
