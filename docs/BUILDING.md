@@ -1,4 +1,4 @@
-# Building the engine and editor
+# Building Lantern
 
 ## Requirements
 

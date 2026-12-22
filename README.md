@@ -1,4 +1,4 @@
-# C++ OpenGL Engine & Scene Editor
+# Lantern
 
 **A small 3D engine and scene editor for Windows, written in C++17, OpenGL, and C#/WPF.**
 
@@ -6,7 +6,7 @@ My first C++ and graphics programming project, built to learn how engines work. 
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C) ![OpenGL 3.3](https://img.shields.io/badge/OpenGL-3.3-5586A4) ![.NET 8 WPF](https://img.shields.io/badge/.NET_8-WPF-512BD4) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-![Scene editor with an imported watch, scene hierarchy, viewport, and inspector](media/editor-hierarchy-inspector.png)
+![Lantern editor with an imported watch, scene hierarchy, viewport, and inspector](media/editor-hierarchy-inspector.png)
 
 [Watch the editor workflow](media/editor-camera-workflow.mp4) (32 s) · [Watch the Stanford Lucy renderer demo](media/lucy-renderer-demo.mp4) (7 s, earlier standalone renderer) · [Asset credits](#showcase-assets)
 
@@ -28,7 +28,7 @@ cmake --build --preset x64-release --target editor
 & ".\editor\bin\x64\Release\net8.0-windows\rendererUI.exe"
 ```
 
-Manual Visual Studio setup, Debug builds, and common errors are covered in [docs/BUILDING.md](docs/BUILDING.md).
+Manual Visual Studio setup, Debug builds, and common errors are covered in [docs/BUILDING.md](docs/BUILDING.md). The solution and DLL still use the earlier name, `refactored_engine_code`.
 ## Using the editor
 
 1. Choose **Import Asset...** and open a local model. Keep external material and texture files with the asset.
@@ -70,7 +70,7 @@ Models retain their node hierarchy and CPU vertex/index data for picking, alongs
 
 ## Status
 
-This is a learning project in active development.
+Lantern is a learning project in active development.
 
 Not implemented yet: scene saving and loading, undo/redo, transform gizmos, PBR shading, shadows, skeletal animation, and frustum culling. The Move/Rotate/Scale buttons, normal visualization, and shadow controls are visible in the editor but not connected.
 
